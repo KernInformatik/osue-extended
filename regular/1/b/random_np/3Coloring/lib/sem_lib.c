@@ -8,6 +8,7 @@ void initSignalHandler(void)
 {
     struct sigaction sa;
     sa.sa_flags = SA_SIGINFO;
+    memset(&sa, 0, sizeof(sa));
     sigemptyset(&sa.sa_mask);
     sa.sa_sigaction = onSignal;
     if (sigaction(SIGINT, &sa, NULL) == -1)
